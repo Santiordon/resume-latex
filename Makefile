@@ -1,8 +1,13 @@
 DIRS = resume-games resume-games-ai resume-web-ai
 OUTDIR = output
 
-save: clean
+save: publish
 	@bash save.sh
+
+# Build each resume's default variant, keep it as <dir>/main.pdf (committed), then drop the intermediates
+publish:
+	set -e; $(foreach dir, $(DIRS), latexmk -pdf -cd $(dir)/main_default.tex; cp $(dir)/main_default.pdf $(dir)/main.pdf;)
+	$(MAKE) clean
 
 pull: clean
 	@bash pull.sh
